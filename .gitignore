@@ -1,0 +1,9 @@
+node_modules/
+dist/
+devlog.txt
+buildout.txt
+*.log
+.DS_Store
+.env
+venv/
+__pycache__/

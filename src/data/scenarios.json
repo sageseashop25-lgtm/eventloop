@@ -1,0 +1,251 @@
+{
+  "tagline": "Every chair was accounted for. Every wedding is protected.",
+  "scenarios": [
+    {
+      "id": "saved-wedding",
+      "name": "Saved Wedding",
+      "summary": "Shortage of 20 gold chairs — safe transfer from Venue A covers it.",
+      "locations": [
+        {
+          "id": "WH-01",
+          "name": "Main Warehouse",
+          "type": "warehouse",
+          "items": [
+            { "type": "gold-chair", "qty": 80, "status": "usable" }
+          ]
+        },
+        {
+          "id": "V-A",
+          "name": "Venue A — Grand Ballroom",
+          "type": "venue",
+          "items": [
+            { "type": "gold-chair", "qty": 20, "batchId": "C12", "status": "usable" }
+          ]
+        },
+        {
+          "id": "V-B",
+          "name": "Venue B — Garden Pavilion",
+          "type": "venue",
+          "items": []
+        }
+      ],
+      "events": [
+        {
+          "id": "EVT-01",
+          "name": "Saturday Wedding",
+          "venue": "V-B",
+          "startTime": "2026-12-08T19:00",
+          "itemsNeeded": [
+            { "type": "gold-chair", "qty": 120 }
+          ]
+        },
+        {
+          "id": "EVT-02",
+          "name": "Sunday Corporate Dinner",
+          "venue": "V-A",
+          "startTime": "2026-12-09T18:00",
+          "itemsNeeded": [
+            { "type": "gold-chair", "qty": 80 }
+          ]
+        }
+      ],
+      "batches": [
+        {
+          "id": "C12",
+          "itemType": "gold-chair",
+          "quantity": 20,
+          "location": "V-A",
+          "status": "usable",
+          "lastScanTime": "2026-12-07T23:20",
+          "lastScannedBy": "Crew 1",
+          "note": "Left from Friday dinner, pickup scheduled Saturday 4PM"
+        }
+      ],
+      "vans": [
+        {
+          "id": "VAN-1",
+          "name": "Van Alpha",
+          "capacity": 80,
+          "driverId": "DRV-1",
+          "currentTask": null
+        },
+        {
+          "id": "VAN-2",
+          "name": "Van Bravo",
+          "capacity": 80,
+          "driverId": "DRV-2",
+          "currentTask": null
+        }
+      ],
+      "drivers": [
+        { "id": "DRV-1", "name": "Marcus Lin", "status": "available" },
+        { "id": "DRV-2", "name": "Sara Okafor", "status": "available" }
+      ],
+      "subRentOptions": [
+        { "type": "gold-chair", "qty": 20, "cost": 600, "currency": "RM", "arrival": "Saturday 6:30 PM" }
+      ],
+      "cameraEvents": []
+    },
+    {
+      "id": "unsafe-transfer",
+      "name": "Unsafe Transfer",
+      "summary": "Shortage of 20 round tables — transfer from Venue C is blocked.",
+      "locations": [
+        {
+          "id": "WH-01",
+          "name": "Main Warehouse",
+          "type": "warehouse",
+          "items": [
+            { "type": "round-table", "qty": 60, "status": "usable" }
+          ]
+        },
+        {
+          "id": "V-B",
+          "name": "Venue B — Garden Pavilion",
+          "type": "venue",
+          "items": []
+        },
+        {
+          "id": "V-C",
+          "name": "Venue C — Convention Hall",
+          "type": "venue",
+          "items": [
+            { "type": "round-table", "qty": 45, "batchId": "T05", "status": "usable" }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "EVT-01",
+          "name": "Saturday Wedding",
+          "venue": "V-B",
+          "startTime": "2026-12-08T19:00",
+          "itemsNeeded": [
+            { "type": "round-table", "qty": 80 }
+          ]
+        },
+        {
+          "id": "EVT-02",
+          "name": "Sunday Corporate Dinner",
+          "venue": "V-C",
+          "startTime": "2026-12-09T18:00",
+          "itemsNeeded": [
+            { "type": "round-table", "qty": 40 }
+          ]
+        }
+      ],
+      "batches": [
+        {
+          "id": "T05",
+          "itemType": "round-table",
+          "quantity": 45,
+          "location": "V-C",
+          "status": "usable",
+          "lastScanTime": "2026-12-07T22:00",
+          "lastScannedBy": "Crew 2",
+          "note": "Currently at Venue C"
+        }
+      ],
+      "vans": [
+        {
+          "id": "VAN-1",
+          "name": "Van Alpha",
+          "capacity": 50,
+          "driverId": "DRV-1",
+          "currentTask": null
+        }
+      ],
+      "drivers": [
+        { "id": "DRV-1", "name": "Marcus Lin", "status": "available" }
+      ],
+      "subRentOptions": [
+        { "type": "round-table", "qty": 20, "cost": 400, "currency": "RM", "arrival": "Saturday 5:00 PM" }
+      ],
+      "cameraEvents": []
+    },
+    {
+      "id": "missing-items",
+      "name": "Missing Items",
+      "summary": "Linen crate overdue + camera count mismatch — awaiting crew confirmation.",
+      "locations": [
+        {
+          "id": "WH-01",
+          "name": "Main Warehouse",
+          "type": "warehouse",
+          "items": [
+            { "type": "gold-chair", "qty": 100, "status": "usable" }
+          ]
+        },
+        {
+          "id": "V-A",
+          "name": "Venue A — Grand Ballroom",
+          "type": "venue",
+          "items": [
+            { "type": "gold-chair", "qty": 20, "batchId": "C12", "status": "usable" },
+            { "type": "linen", "qty": 50, "batchId": "L03", "status": "awaiting-confirmation" }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "EVT-01",
+          "name": "Saturday Wedding",
+          "venue": "V-A",
+          "startTime": "2026-12-08T19:00",
+          "itemsNeeded": [
+            { "type": "gold-chair", "qty": 120 }
+          ]
+        }
+      ],
+      "batches": [
+        {
+          "id": "C12",
+          "itemType": "gold-chair",
+          "quantity": 20,
+          "location": "V-A",
+          "status": "usable",
+          "lastScanTime": "2026-12-08T08:00",
+          "lastScannedBy": "Crew 3",
+          "expectedCameraCount": 20,
+          "actualCameraCount": 14
+        },
+        {
+          "id": "L03",
+          "itemType": "linen",
+          "quantity": 50,
+          "location": "V-A",
+          "status": "awaiting-confirmation",
+          "lastScanTime": "2026-12-07T23:20",
+          "lastScannedBy": "Crew 3",
+          "note": "Not returned 12+ hours. Likely still at Venue A loading bay."
+        }
+      ],
+      "vans": [
+        {
+          "id": "VAN-1",
+          "name": "Van Alpha",
+          "capacity": 80,
+          "driverId": "DRV-1",
+          "currentTask": null
+        }
+      ],
+      "drivers": [
+        { "id": "DRV-1", "name": "Marcus Lin", "status": "available" }
+      ],
+      "subRentOptions": [],
+      "cameraEvents": [
+        {
+          "id": "CAM-001",
+          "batchId": "C12",
+          "detectedClass": "chair",
+          "detectedCount": 14,
+          "expectedCount": 20,
+          "confidence": 0.89,
+          "status": "mismatch",
+          "timestamp": "2026-12-08T09:15",
+          "note": "Possible missing chairs: detected 14, expected 20."
+        }
+      ]
+    }
+  ]
+}

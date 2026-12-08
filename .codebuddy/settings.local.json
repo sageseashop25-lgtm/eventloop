@@ -1,0 +1,15 @@
+{
+  "enabledPlugins": {
+    "frontend-design@codebuddy-plugins-official": true,
+    "agents-design-experience@codebuddy-plugins-official": true,
+    "agents-development-architecture@codebuddy-plugins-official": true,
+    "agents-infrastructure-operations@codebuddy-plugins-official": true,
+    "all-commands@codebuddy-plugins-official": true,
+    "cloud-infrastructure@codebuddy-plugins-official": true,
+    "all-agents@codebuddy-plugins-official": true,
+    "backend-development@codebuddy-plugins-official": true,
+    "cloudbase@codebuddy-plugins-official": true,
+    "codebuddy-md-management@codebuddy-plugins-official": true,
+    "code-refactoring@codebuddy-plugins-official": true
+  }
+}
