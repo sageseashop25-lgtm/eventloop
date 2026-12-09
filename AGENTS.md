@@ -29,8 +29,12 @@ npx vite --port <PORT>
 npm run build
 ```
 
-This runs `vite build` then `node copy-html.js`. There are no separate lint or
-typecheck scripts in this project. A successful build is the gate.
+This runs `vite build` then `node copy-html.js`. `copy-html.js` is a **post-build,
+additive** step: it copies `code.html` → `dist/code.html` and `src/data/*.json` →
+`dist/data/`. It must never overwrite `dist/index.html` (Vite's generated entry
+point) and must never clean `dist/` — doing either breaks the deployed site.
+There are no separate lint or typecheck scripts in this project. A successful
+build is the gate.
 
 ## Software factory
 

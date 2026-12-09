@@ -1,523 +1,2644 @@
 {
-  "model": "yolo11s (COCO pretrained)",
-  "threshold": 0.45,
+  "model": "yolo11m (COCO pretrained)",
+  "weights": "yolo11m.pt",
+  "threshold": 0.1,
+  "tta": true,
+  "generatedAt": "2026-12-09T17:02:49+00:00",
   "photoCount": 38,
+  "photosWithSignal": 19,
+  "totals": {
+    "chairs": 202,
+    "tables": 6
+  },
+  "ignoredClasses": {
+    "train": 3,
+    "boat": 1,
+    "bed": 17,
+    "toilet": 64,
+    "suitcase": 2,
+    "surfboard": 58,
+    "bench": 18,
+    "snowboard": 3,
+    "person": 5,
+    "refrigerator": 53,
+    "vase": 96,
+    "truck": 1
+  },
   "detections": [
     {
       "file": "20photo\\pictures\\1.jpg",
       "name": "1",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "train": 1
+      }
     },
     {
       "file": "20photo\\pictures\\10.jpg",
       "name": "10",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {}
     },
     {
       "file": "20photo\\pictures\\11.jpg",
       "name": "11",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "train": 1
+      }
     },
     {
       "file": "20photo\\pictures\\12.jpg",
       "name": "12",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 3,
       "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
+      "topConfidence": 0.3699,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.3699,
+          "bbox": [
+            109.2,
+            133.2,
+            147.1,
+            236.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2956,
+          "bbox": [
+            69.6,
+            134.4,
+            115.5,
+            250.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2475,
+          "bbox": [
+            142.1,
+            132.9,
+            168.7,
+            224.0
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "boat": 1,
+        "bed": 3
+      }
     },
     {
       "file": "20photo\\pictures\\13.jpg",
       "name": "13",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "toilet": 3,
+        "suitcase": 2,
+        "bed": 1
+      }
     },
     {
       "file": "20photo\\pictures\\14.jpg",
       "name": "14",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "surfboard": 18
+      }
     },
     {
       "file": "20photo\\pictures\\15.jpg",
       "name": "15",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 6,
       "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
+      "topConfidence": 0.4874,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.4874,
+          "bbox": [
+            86.9,
+            128.0,
+            122.2,
+            242.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3449,
+          "bbox": [
+            120.3,
+            128.3,
+            145.4,
+            227.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2888,
+          "bbox": [
+            144.0,
+            129.1,
+            163.0,
+            222.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1963,
+          "bbox": [
+            166.6,
+            128.3,
+            184.5,
+            210.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1898,
+          "bbox": [
+            37.5,
+            127.7,
+            87.5,
+            252.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1448,
+          "bbox": [
+            181.8,
+            128.7,
+            194.7,
+            198.6
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "bench": 5,
+        "toilet": 2,
+        "snowboard": 3,
+        "surfboard": 3
+      }
     },
     {
       "file": "20photo\\pictures\\16.jpg",
       "name": "16",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "toilet": 2,
+        "bed": 3
+      }
     },
     {
       "file": "20photo\\pictures\\17.jpg",
       "name": "17",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 10,
       "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
+      "topConfidence": 0.6432,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.6432,
+          "bbox": [
+            148.2,
+            131.0,
+            176.1,
+            230.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.6314,
+          "bbox": [
+            118.8,
+            130.6,
+            152.6,
+            242.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.5074,
+          "bbox": [
+            181.9,
+            131.6,
+            201.8,
+            221.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4178,
+          "bbox": [
+            37.1,
+            183.9,
+            84.4,
+            252.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4114,
+          "bbox": [
+            79.9,
+            128.2,
+            121.1,
+            251.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3858,
+          "bbox": [
+            213.4,
+            133.7,
+            228.2,
+            203.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3635,
+          "bbox": [
+            199.4,
+            133.3,
+            215.6,
+            210.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2296,
+          "bbox": [
+            30.2,
+            127.2,
+            88.1,
+            226.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1991,
+          "bbox": [
+            37.6,
+            61.7,
+            87.8,
+            113.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1338,
+          "bbox": [
+            149.1,
+            28.8,
+            174.0,
+            121.4
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "toilet": 1
+      }
     },
     {
       "file": "20photo\\pictures\\18.jpg",
       "name": "18",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "surfboard": 1
+      }
     },
     {
       "file": "20photo\\pictures\\19.jpg",
       "name": "19",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "person": 1,
+        "bed": 4
+      }
     },
     {
       "file": "20photo\\pictures\\2.jpg",
       "name": "2",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "person": 2
+      }
     },
     {
       "file": "20photo\\pictures\\20.jpg",
       "name": "20",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "surfboard": 6,
+        "toilet": 4
+      }
     },
     {
       "file": "20photo\\pictures\\3.jpg",
       "name": "3",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "person": 2
+      }
     },
     {
       "file": "20photo\\pictures\\4.jpg",
       "name": "4",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 11,
       "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
+      "topConfidence": 0.393,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.393,
+          "bbox": [
+            116.8,
+            88.9,
+            151.2,
+            238.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3734,
+          "bbox": [
+            0.3,
+            65.0,
+            42.2,
+            194.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3128,
+          "bbox": [
+            71.7,
+            71.1,
+            123.7,
+            252.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2872,
+          "bbox": [
+            146.6,
+            100.7,
+            172.4,
+            233.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2322,
+          "bbox": [
+            183.7,
+            114.6,
+            210.5,
+            218.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2002,
+          "bbox": [
+            207.5,
+            123.2,
+            222.3,
+            209.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1572,
+          "bbox": [
+            0.1,
+            64.3,
+            64.3,
+            250.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.149,
+          "bbox": [
+            196.9,
+            118.1,
+            212.0,
+            213.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1255,
+          "bbox": [
+            241.1,
+            136.6,
+            252.1,
+            198.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1227,
+          "bbox": [
+            234.3,
+            136.2,
+            244.1,
+            199.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1048,
+          "bbox": [
+            167.2,
+            108.4,
+            186.4,
+            226.4
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "train": 1
+      }
     },
     {
       "file": "20photo\\pictures\\5.jpg",
       "name": "5",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "toilet": 2
+      }
     },
     {
       "file": "20photo\\pictures\\6.jpg",
       "name": "6",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "surfboard": 15
+      }
     },
     {
       "file": "20photo\\pictures\\7.jpg",
       "name": "7",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "bed": 2
+      }
     },
     {
       "file": "20photo\\pictures\\8.jpg",
       "name": "8",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "toilet": 4,
+        "refrigerator": 2
+      }
     },
     {
       "file": "20photo\\pictures\\9.jpg",
       "name": "9",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "surfboard": 15
+      }
     },
     {
       "file": "20photo\\pictures\\keping_01.png",
       "name": "keping_01",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 22,
       "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
+      "topConfidence": 0.4173,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.4173,
+          "bbox": [
+            388.1,
+            63.0,
+            441.9,
+            107.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3601,
+          "bbox": [
+            381.8,
+            63.3,
+            443.4,
+            155.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3484,
+          "bbox": [
+            18.5,
+            106.0,
+            82.2,
+            253.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3118,
+          "bbox": [
+            318.2,
+            70.6,
+            379.1,
+            171.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2834,
+          "bbox": [
+            445.0,
+            55.4,
+            512.5,
+            131.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2318,
+          "bbox": [
+            262.6,
+            75.2,
+            320.5,
+            122.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2268,
+          "bbox": [
+            200.8,
+            81.0,
+            265.3,
+            132.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2128,
+          "bbox": [
+            147.9,
+            89.2,
+            202.8,
+            176.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2046,
+          "bbox": [
+            254.2,
+            105.7,
+            312.7,
+            349.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1916,
+          "bbox": [
+            515.4,
+            51.6,
+            596.8,
+            384.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1823,
+          "bbox": [
+            518.4,
+            47.4,
+            595.5,
+            176.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1807,
+          "bbox": [
+            327.4,
+            70.8,
+            378.0,
+            111.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1699,
+          "bbox": [
+            443.7,
+            98.5,
+            513.0,
+            375.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1612,
+          "bbox": [
+            586.1,
+            56.5,
+            612.0,
+            101.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1588,
+          "bbox": [
+            120.1,
+            96.0,
+            153.8,
+            127.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1554,
+          "bbox": [
+            315.9,
+            101.7,
+            377.9,
+            357.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1465,
+          "bbox": [
+            255.9,
+            75.3,
+            320.7,
+            170.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.133,
+          "bbox": [
+            518.3,
+            47.4,
+            591.3,
+            104.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1306,
+          "bbox": [
+            108.2,
+            94.3,
+            154.3,
+            199.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1281,
+          "bbox": [
+            50.3,
+            106.1,
+            81.8,
+            132.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1181,
+          "bbox": [
+            42.9,
+            101.4,
+            117.9,
+            309.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1151,
+          "bbox": [
+            81.6,
+            101.5,
+            116.8,
+            131.6
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "refrigerator": 7
+      }
     },
     {
       "file": "20photo\\pictures\\keping_02.png",
       "name": "keping_02",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
-      "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 10,
+      "detectedTables": 2,
+      "topConfidence": 0.3106,
+      "boxes": [
+        {
+          "label": "dining-table",
+          "confidence": 0.3106,
+          "bbox": [
+            25.7,
+            112.7,
+            601.8,
+            362.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3103,
+          "bbox": [
+            519.3,
+            123.7,
+            582.8,
+            327.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2363,
+          "bbox": [
+            100.5,
+            119.8,
+            157.2,
+            316.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2359,
+          "bbox": [
+            28.2,
+            121.1,
+            75.0,
+            280.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2143,
+          "bbox": [
+            418.7,
+            122.6,
+            498.9,
+            358.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1524,
+          "bbox": [
+            65.9,
+            120.4,
+            107.9,
+            298.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1412,
+          "bbox": [
+            269.1,
+            152.9,
+            383.8,
+            397.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1392,
+          "bbox": [
+            491.1,
+            122.1,
+            546.7,
+            343.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1326,
+          "bbox": [
+            351.0,
+            120.1,
+            445.9,
+            375.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1083,
+          "bbox": [
+            265.1,
+            138.4,
+            326.4,
+            392.3
+          ]
+        },
+        {
+          "label": "dining-table",
+          "confidence": 0.1033,
+          "bbox": [
+            518.8,
+            124.1,
+            583.3,
+            327.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1028,
+          "bbox": [
+            151.1,
+            118.6,
+            206.2,
+            340.6
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "vase": 13,
+        "bed": 2,
+        "toilet": 1
+      }
     },
     {
       "file": "20photo\\pictures\\keping_03.png",
       "name": "keping_03",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 10,
       "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
+      "topConfidence": 0.3187,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.3187,
+          "bbox": [
+            411.2,
+            63.3,
+            483.5,
+            381.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2101,
+          "bbox": [
+            142.0,
+            112.6,
+            187.9,
+            193.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1995,
+          "bbox": [
+            45.9,
+            132.0,
+            78.5,
+            194.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1945,
+          "bbox": [
+            104.3,
+            120.1,
+            145.6,
+            198.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1602,
+          "bbox": [
+            233.0,
+            96.1,
+            285.1,
+            191.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1423,
+          "bbox": [
+            68.9,
+            125.6,
+            109.4,
+            200.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1313,
+          "bbox": [
+            562.1,
+            55.5,
+            611.3,
+            175.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1276,
+          "bbox": [
+            346.3,
+            74.1,
+            409.1,
+            180.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1271,
+          "bbox": [
+            186.5,
+            105.4,
+            234.2,
+            206.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1243,
+          "bbox": [
+            484.4,
+            50.0,
+            572.1,
+            390.7
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "refrigerator": 7
+      }
     },
     {
       "file": "20photo\\pictures\\keping_04.png",
       "name": "keping_04",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
-      "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 11,
+      "detectedTables": 2,
+      "topConfidence": 0.4975,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.4975,
+          "bbox": [
+            165.4,
+            300.3,
+            232.6,
+            623.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.467,
+          "bbox": [
+            429.8,
+            307.9,
+            522.0,
+            590.7
+          ]
+        },
+        {
+          "label": "dining-table",
+          "confidence": 0.4535,
+          "bbox": [
+            41.2,
+            291.6,
+            511.2,
+            588.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4267,
+          "bbox": [
+            79.8,
+            303.7,
+            132.0,
+            548.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4134,
+          "bbox": [
+            220.6,
+            302.1,
+            347.6,
+            673.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3432,
+          "bbox": [
+            122.8,
+            301.9,
+            174.6,
+            570.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.316,
+          "bbox": [
+            22.8,
+            303.2,
+            65.7,
+            499.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2956,
+          "bbox": [
+            331.1,
+            389.4,
+            420.3,
+            643.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1894,
+          "bbox": [
+            61.1,
+            303.7,
+            91.3,
+            516.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.188,
+          "bbox": [
+            412.7,
+            387.4,
+            483.0,
+            620.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1441,
+          "bbox": [
+            383.5,
+            304.3,
+            487.9,
+            613.5
+          ]
+        },
+        {
+          "label": "dining-table",
+          "confidence": 0.1128,
+          "bbox": [
+            329.8,
+            387.4,
+            422.3,
+            641.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1042,
+          "bbox": [
+            230.0,
+            301.5,
+            316.9,
+            406.9
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "vase": 6,
+        "bed": 1
+      }
     },
     {
       "file": "20photo\\pictures\\keping_05.png",
       "name": "keping_05",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 1,
       "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
+      "topConfidence": 0.1322,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.1322,
+          "bbox": [
+            160.1,
+            259.1,
+            191.9,
+            322.0
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "refrigerator": 10
+      }
     },
     {
       "file": "20photo\\pictures\\keping_06.png",
       "name": "keping_06",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 5,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 12,
       "detectedTables": 0,
-      "topConfidence": 0.6955,
+      "topConfidence": 0.4508,
       "boxes": [
         {
           "label": "chair",
-          "confidence": 0.6955,
+          "confidence": 0.4508,
           "bbox": [
-            173.1,
-            134.6,
-            235.5,
-            358.0
+            31.9,
+            146.0,
+            64.9,
+            288.6
           ]
         },
         {
           "label": "chair",
-          "confidence": 0.634,
+          "confidence": 0.4095,
           "bbox": [
-            229.9,
-            130.4,
-            330.8,
-            385.6
+            421.6,
+            140.9,
+            508.7,
+            344.4
           ]
         },
         {
           "label": "chair",
-          "confidence": 0.6091,
+          "confidence": 0.374,
           "bbox": [
-            381.3,
-            137.0,
-            462.5,
-            360.2
+            130.9,
+            135.9,
+            180.2,
+            333.3
           ]
         },
         {
           "label": "chair",
-          "confidence": 0.5316,
+          "confidence": 0.3283,
           "bbox": [
-            315.2,
-            135.1,
-            400.2,
-            368.7
+            90.6,
+            138.2,
+            135.4,
+            318.3
           ]
         },
         {
           "label": "chair",
-          "confidence": 0.5314,
+          "confidence": 0.3097,
           "bbox": [
-            438.5,
-            141.8,
-            506.3,
-            346.5
+            473.1,
+            147.0,
+            544.3,
+            330.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3064,
+          "bbox": [
+            60.2,
+            141.6,
+            95.2,
+            302.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2712,
+          "bbox": [
+            173.5,
+            133.3,
+            236.0,
+            355.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2675,
+          "bbox": [
+            364.5,
+            136.2,
+            462.1,
+            357.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2254,
+          "bbox": [
+            532.3,
+            153.3,
+            578.6,
+            318.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2035,
+          "bbox": [
+            344.4,
+            197.7,
+            401.2,
+            370.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1882,
+          "bbox": [
+            274.1,
+            197.2,
+            330.6,
+            382.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1609,
+          "bbox": [
+            408.2,
+            196.2,
+            461.2,
+            357.6
           ]
         }
-      ]
+      ],
+      "ignoredClasses": {
+        "toilet": 13,
+        "vase": 2
+      }
     },
     {
       "file": "20photo\\pictures\\keping_07.png",
       "name": "keping_07",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "refrigerator": 1
+      }
     },
     {
       "file": "20photo\\pictures\\keping_08.png",
       "name": "keping_08",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 1,
-      "detectedTables": 0,
-      "topConfidence": 0.7387,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 8,
+      "detectedTables": 1,
+      "topConfidence": 0.5813,
       "boxes": [
         {
           "label": "chair",
-          "confidence": 0.7387,
+          "confidence": 0.5813,
           "bbox": [
-            354.1,
-            97.9,
-            465.7,
-            401.7
+            356.3,
+            151.6,
+            466.3,
+            399.6
+          ]
+        },
+        {
+          "label": "dining-table",
+          "confidence": 0.3051,
+          "bbox": [
+            2.5,
+            176.9,
+            613.8,
+            401.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2153,
+          "bbox": [
+            259.6,
+            117.3,
+            307.6,
+            341.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2011,
+          "bbox": [
+            191.3,
+            133.0,
+            226.6,
+            301.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1674,
+          "bbox": [
+            169.6,
+            138.1,
+            194.3,
+            288.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1659,
+          "bbox": [
+            222.7,
+            126.0,
+            265.0,
+            319.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1604,
+          "bbox": [
+            450.2,
+            169.8,
+            526.4,
+            373.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1556,
+          "bbox": [
+            300.4,
+            102.2,
+            362.3,
+            366.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1244,
+          "bbox": [
+            520.4,
+            169.5,
+            579.2,
+            356.2
           ]
         }
-      ]
+      ],
+      "ignoredClasses": {
+        "vase": 19,
+        "toilet": 6,
+        "bed": 1
+      }
     },
     {
       "file": "20photo\\pictures\\keping_10.png",
       "name": "keping_10",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 13,
       "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
-    },
-    {
-      "file": "20photo\\pictures\\keping_11.png",
-      "name": "keping_11",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
-      "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
-    },
-    {
-      "file": "20photo\\pictures\\keping_13.png",
-      "name": "keping_13",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
-      "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
-    },
-    {
-      "file": "20photo\\pictures\\keping_14.png",
-      "name": "keping_14",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 1,
-      "detectedTables": 0,
-      "topConfidence": 0.452,
+      "topConfidence": 0.3074,
       "boxes": [
         {
           "label": "chair",
-          "confidence": 0.452,
+          "confidence": 0.3074,
           "bbox": [
-            268.9,
-            129.2,
-            377.9,
-            390.0
+            364.1,
+            190.4,
+            430.8,
+            375.4
           ]
-        }
-      ]
-    },
-    {
-      "file": "20photo\\pictures\\keping_15.png",
-      "name": "keping_15",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 4,
-      "detectedTables": 0,
-      "topConfidence": 0.8627,
-      "boxes": [
+        },
         {
           "label": "chair",
-          "confidence": 0.8627,
+          "confidence": 0.2707,
           "bbox": [
-            335.4,
-            187.1,
-            433.7,
+            444.7,
+            131.4,
+            513.2,
+            341.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2625,
+          "bbox": [
+            272.8,
+            134.0,
+            376.0,
+            394.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2482,
+          "bbox": [
+            398.0,
+            124.1,
+            474.5,
+            356.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.246,
+          "bbox": [
+            423.6,
+            189.6,
+            473.2,
+            359.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2298,
+          "bbox": [
+            116.3,
+            125.4,
+            162.9,
+            319.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1755,
+          "bbox": [
+            482.9,
+            175.6,
+            544.8,
+            321.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1628,
+          "bbox": [
+            58.0,
+            126.6,
+            91.3,
+            297.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1489,
+          "bbox": [
+            323.1,
+            193.5,
+            376.2,
+            385.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1391,
+          "bbox": [
+            86.7,
+            127.3,
+            121.2,
+            307.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1313,
+          "bbox": [
+            228.2,
+            124.6,
+            282.3,
             367.5
           ]
         },
         {
           "label": "chair",
-          "confidence": 0.5467,
+          "confidence": 0.1306,
           "bbox": [
-            274.4,
-            178.2,
-            360.0,
-            345.2
+            156.3,
+            123.3,
+            206.6,
+            334.2
           ]
         },
         {
           "label": "chair",
-          "confidence": 0.4942,
+          "confidence": 0.1115,
           "bbox": [
-            473.9,
-            190.5,
-            515.5,
-            300.6
-          ]
-        },
-        {
-          "label": "chair",
-          "confidence": 0.4618,
-          "bbox": [
-            181.7,
-            174.6,
-            256.3,
-            310.4
+            195.0,
+            125.6,
+            235.1,
+            346.4
           ]
         }
-      ]
+      ],
+      "ignoredClasses": {
+        "vase": 15,
+        "toilet": 8
+      }
+    },
+    {
+      "file": "20photo\\pictures\\keping_11.png",
+      "name": "keping_11",
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 11,
+      "detectedTables": 0,
+      "topConfidence": 0.4932,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.4932,
+          "bbox": [
+            308.5,
+            82.0,
+            358.5,
+            120.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4578,
+          "bbox": [
+            0.1,
+            112.4,
+            44.6,
+            193.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4135,
+          "bbox": [
+            197.3,
+            90.6,
+            256.2,
+            177.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3431,
+          "bbox": [
+            75.1,
+            103.1,
+            123.9,
+            179.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2819,
+          "bbox": [
+            246.3,
+            85.5,
+            304.7,
+            156.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2556,
+          "bbox": [
+            158.0,
+            95.7,
+            203.0,
+            143.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2359,
+          "bbox": [
+            352.2,
+            92.9,
+            374.3,
+            126.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1995,
+          "bbox": [
+            110.8,
+            99.9,
+            164.1,
+            179.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1649,
+          "bbox": [
+            369.6,
+            102.6,
+            411.5,
+            181.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1282,
+          "bbox": [
+            116.6,
+            100.0,
+            164.0,
+            139.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1236,
+          "bbox": [
+            401.1,
+            117.5,
+            443.6,
+            182.1
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "refrigerator": 8,
+        "truck": 1
+      }
+    },
+    {
+      "file": "20photo\\pictures\\keping_13.png",
+      "name": "keping_13",
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 20,
+      "detectedTables": 0,
+      "topConfidence": 0.4162,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.4162,
+          "bbox": [
+            488.1,
+            41.9,
+            574.1,
+            155.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3246,
+          "bbox": [
+            129.0,
+            116.6,
+            188.3,
+            349.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3072,
+          "bbox": [
+            328.7,
+            139.3,
+            400.1,
+            373.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2908,
+          "bbox": [
+            404.7,
+            51.5,
+            492.8,
+            150.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2847,
+          "bbox": [
+            401.3,
+            135.3,
+            479.8,
+            382.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2481,
+          "bbox": [
+            188.2,
+            118.7,
+            253.3,
+            356.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.243,
+          "bbox": [
+            482.9,
+            133.0,
+            575.8,
+            394.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2281,
+          "bbox": [
+            334.1,
+            61.4,
+            414.0,
+            153.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.196,
+          "bbox": [
+            202.2,
+            75.5,
+            256.7,
+            120.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1589,
+          "bbox": [
+            484.5,
+            250.0,
+            566.1,
+            394.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1557,
+          "bbox": [
+            257.9,
+            142.9,
+            326.0,
+            365.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.142,
+          "bbox": [
+            11.1,
+            97.1,
+            89.7,
+            254.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1333,
+          "bbox": [
+            187.7,
+            77.6,
+            270.5,
+            193.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1266,
+          "bbox": [
+            0.6,
+            103.5,
+            56.2,
+            249.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1201,
+          "bbox": [
+            28.2,
+            103.9,
+            55.3,
+            138.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1158,
+          "bbox": [
+            75.9,
+            91.8,
+            135.4,
+            211.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1132,
+          "bbox": [
+            132.9,
+            226.4,
+            188.7,
+            348.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1074,
+          "bbox": [
+            144.0,
+            83.8,
+            190.1,
+            124.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1057,
+          "bbox": [
+            97.4,
+            91.6,
+            136.4,
+            127.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1043,
+          "bbox": [
+            258.2,
+            70.2,
+            340.6,
+            194.3
+          ]
+        }
+      ],
+      "ignoredClasses": {}
+    },
+    {
+      "file": "20photo\\pictures\\keping_14.png",
+      "name": "keping_14",
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 12,
+      "detectedTables": 1,
+      "topConfidence": 0.2992,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.2992,
+          "bbox": [
+            55.6,
+            145.5,
+            97.6,
+            302.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.294,
+          "bbox": [
+            93.1,
+            142.7,
+            126.8,
+            314.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2818,
+          "bbox": [
+            120.7,
+            140.7,
+            172.4,
+            330.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2705,
+          "bbox": [
+            164.5,
+            136.6,
+            218.1,
+            344.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2476,
+          "bbox": [
+            271.8,
+            195.1,
+            377.7,
+            388.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2346,
+          "bbox": [
+            379.4,
+            197.3,
+            437.2,
+            373.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2115,
+          "bbox": [
+            452.1,
+            139.3,
+            534.1,
+            350.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1739,
+          "bbox": [
+            490.3,
+            195.1,
+            534.0,
+            349.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.158,
+          "bbox": [
+            567.7,
+            189.9,
+            590.9,
+            304.2
+          ]
+        },
+        {
+          "label": "dining-table",
+          "confidence": 0.1566,
+          "bbox": [
+            68.3,
+            129.4,
+            604.5,
+            373.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.142,
+          "bbox": [
+            536.4,
+            193.3,
+            567.5,
+            317.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1245,
+          "bbox": [
+            211.3,
+            130.8,
+            280.7,
+            366.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1139,
+          "bbox": [
+            25.3,
+            176.3,
+            46.2,
+            237.9
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "vase": 19,
+        "toilet": 3
+      }
+    },
+    {
+      "file": "20photo\\pictures\\keping_15.png",
+      "name": "keping_15",
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 17,
+      "detectedTables": 0,
+      "topConfidence": 0.9032,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.9032,
+          "bbox": [
+            336.3,
+            187.4,
+            432.7,
+            366.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.8616,
+          "bbox": [
+            274.6,
+            175.6,
+            367.3,
+            345.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.8496,
+          "bbox": [
+            224.0,
+            178.9,
+            304.2,
+            326.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.7813,
+          "bbox": [
+            180.0,
+            173.4,
+            256.3,
+            310.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.7349,
+          "bbox": [
+            420.6,
+            185.8,
+            482.7,
+            328.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.5576,
+          "bbox": [
+            141.7,
+            165.9,
+            212.1,
+            293.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.5522,
+          "bbox": [
+            474.9,
+            173.1,
+            516.2,
+            300.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4001,
+          "bbox": [
+            111.3,
+            169.1,
+            172.8,
+            284.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3131,
+          "bbox": [
+            144.1,
+            229.6,
+            203.8,
+            296.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.279,
+          "bbox": [
+            509.0,
+            172.3,
+            536.5,
+            279.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2539,
+          "bbox": [
+            82.0,
+            165.8,
+            141.6,
+            272.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1757,
+          "bbox": [
+            60.0,
+            164.0,
+            111.5,
+            265.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1362,
+          "bbox": [
+            21.2,
+            163.8,
+            57.7,
+            256.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1266,
+          "bbox": [
+            40.6,
+            163.7,
+            84.9,
+            259.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1141,
+          "bbox": [
+            181.4,
+            236.5,
+            243.2,
+            311.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1095,
+          "bbox": [
+            4.5,
+            163.5,
+            29.0,
+            244.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1095,
+          "bbox": [
+            569.7,
+            136.3,
+            590.4,
+            160.9
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "bench": 12
+      }
     },
     {
       "file": "20photo\\pictures\\keping_16.png",
       "name": "keping_16",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 3,
       "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
-    },
-    {
-      "file": "20photo\\pictures\\keping_17.png",
-      "name": "keping_17",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
-      "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
-    },
-    {
-      "file": "20photo\\pictures\\keping_18.png",
-      "name": "keping_18",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 2,
-      "detectedTables": 0,
-      "topConfidence": 0.5052,
+      "topConfidence": 0.5289,
       "boxes": [
         {
           "label": "chair",
-          "confidence": 0.5052,
+          "confidence": 0.5289,
           "bbox": [
-            158.8,
-            151.6,
-            218.1,
-            409.9
+            180.6,
+            231.3,
+            331.2,
+            583.1
           ]
         },
         {
           "label": "chair",
-          "confidence": 0.4793,
+          "confidence": 0.1903,
           "bbox": [
-            210.6,
-            150.2,
-            317.9,
-            430.4
+            327.9,
+            330.3,
+            420.0,
+            570.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1465,
+          "bbox": [
+            383.3,
+            249.5,
+            512.4,
+            553.7
           ]
         }
-      ]
+      ],
+      "ignoredClasses": {
+        "toilet": 9,
+        "vase": 2,
+        "refrigerator": 4,
+        "bench": 1
+      }
+    },
+    {
+      "file": "20photo\\pictures\\keping_17.png",
+      "name": "keping_17",
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": [],
+      "ignoredClasses": {
+        "refrigerator": 8
+      }
+    },
+    {
+      "file": "20photo\\pictures\\keping_18.png",
+      "name": "keping_18",
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 12,
+      "detectedTables": 0,
+      "topConfidence": 0.7094,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.7094,
+          "bbox": [
+            212.4,
+            200.7,
+            316.4,
+            429.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4064,
+          "bbox": [
+            22.2,
+            164.5,
+            70.3,
+            345.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4007,
+          "bbox": [
+            54.5,
+            162.6,
+            94.7,
+            357.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.3082,
+          "bbox": [
+            329.8,
+            219.6,
+            382.5,
+            411.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2919,
+          "bbox": [
+            83.8,
+            158.3,
+            129.3,
+            371.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2107,
+          "bbox": [
+            221.6,
+            148.5,
+            290.7,
+            225.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1827,
+          "bbox": [
+            119.5,
+            155.6,
+            168.5,
+            387.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1738,
+          "bbox": [
+            442.1,
+            161.8,
+            498.1,
+            362.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1683,
+          "bbox": [
+            394.7,
+            157.7,
+            474.3,
+            384.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1662,
+          "bbox": [
+            263.0,
+            218.9,
+            318.1,
+            417.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1497,
+          "bbox": [
+            221.5,
+            148.8,
+            317.0,
+            310.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1145,
+          "bbox": [
+            350.9,
+            210.9,
+            436.0,
+            399.1
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "vase": 14,
+        "toilet": 1
+      }
     },
     {
       "file": "20photo\\pictures\\keping_19.png",
       "name": "keping_19",
-      "model": "yolo11s",
-      "threshold": 0.45,
+      "model": "yolo11m",
+      "threshold": 0.1,
       "detectedChairs": 0,
       "detectedTables": 0,
       "topConfidence": 0,
-      "boxes": []
+      "boxes": [],
+      "ignoredClasses": {
+        "refrigerator": 3
+      }
     },
     {
       "file": "20photo\\pictures\\keping_20.png",
       "name": "keping_20",
-      "model": "yolo11s",
-      "threshold": 0.45,
-      "detectedChairs": 0,
+      "model": "yolo11m",
+      "threshold": 0.1,
+      "detectedChairs": 10,
       "detectedTables": 0,
-      "topConfidence": 0,
-      "boxes": []
+      "topConfidence": 0.3082,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.3082,
+          "bbox": [
+            51.8,
+            154.5,
+            87.1,
+            322.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.2705,
+          "bbox": [
+            80.7,
+            154.6,
+            118.4,
+            337.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.269,
+          "bbox": [
+            152.1,
+            155.9,
+            232.5,
+            384.1
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.212,
+          "bbox": [
+            109.1,
+            148.5,
+            155.1,
+            359.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1746,
+          "bbox": [
+            211.5,
+            150.8,
+            279.3,
+            365.4
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1648,
+          "bbox": [
+            30.4,
+            157.0,
+            60.3,
+            310.3
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1477,
+          "bbox": [
+            8.8,
+            158.7,
+            38.3,
+            294.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1238,
+          "bbox": [
+            507.6,
+            93.1,
+            572.7,
+            204.8
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1232,
+          "bbox": [
+            256.7,
+            159.9,
+            316.7,
+            346.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.1222,
+          "bbox": [
+            275.7,
+            207.5,
+            315.6,
+            346.0
+          ]
+        }
+      ],
+      "ignoredClasses": {
+        "refrigerator": 3,
+        "vase": 6,
+        "toilet": 5
+      }
     }
   ],
-  "note": "Real YOLO inference on the user's warehouse photos. Tent kits are manifest-verified, not vision-confirmed."
+  "note": "Real YOLO11 inference over the user's warehouse photos. Counts are a vision sample of each stack, not an inventory count: COCO models miss stacked chairs and never recognise edge-on round tables, so tables stay manifest-verified. Low-confidence hits are reported, never auto-confirmed."
 }

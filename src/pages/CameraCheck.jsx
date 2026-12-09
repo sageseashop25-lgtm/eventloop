@@ -9,6 +9,7 @@
  */
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { useApp } from '../state/AppContext.jsx';
+import visionAudit from '../data/detections.json';
 
 // Items we track in our inventory (mapped from data types to COCO-SSD classes).
 // gold-chair → "chair", round-table → "dining table"
@@ -19,6 +20,14 @@ const TYPE_TO_COCO = {
 
 // All COCO-SSD classes that we consider "not in our inventory" when detected.
 const INVENTORY_CLASSES = Object.values(TYPE_TO_COCO);
+
+// Real YOLO11 inference over the warehouse photo set — the output of
+// `ml/detect.py` (yolo11m @ conf 0.10 + TTA). Regenerate with:
+//   ml\.venv\Scripts\python ml\detect.py
+const AUDIT_TOP = [...(visionAudit.detections || [])]
+  .filter((d) => d.detectedChairs > 0)
+  .sort((a, b) => b.detectedChairs - a.detectedChairs)
+  .slice(0, 4);
 
 export default function CameraCheck() {
   const { scenario, addCameraEvent, markBatchInTransit, confirmUnidentified, confidenceThreshold, setConfidenceThreshold } = useApp();
@@ -490,6 +499,54 @@ export default function CameraCheck() {
         </span>
       </div>
 
+      {/* Offline YOLO audit — real inference over the warehouse photo set */}
+      <div className="border border-slate-200 bg-card p-3">
+        <div className="flex items-center justify-between mb-2">
+          <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">
+            Offline vision audit
+          </label>
+          <span className="text-[10px] font-mono text-slate-400">
+            {(visionAudit.model || '').split(' ')[0]} @ {Math.round((visionAudit.threshold || 0) * 100)}%
+          </span>
+        </div>
+
+        <div className="grid grid-cols-4 gap-2 text-center">
+          <div className="bg-white border border-slate-200 rounded-lg py-2">
+            <div className="font-mono text-lg text-navy tabular">{visionAudit.photoCount ?? 0}</div>
+            <div className="text-[10px] text-slate-400">photos</div>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-lg py-2">
+            <div className="font-mono text-lg text-navy tabular">{visionAudit.photosWithSignal ?? 0}</div>
+            <div className="text-[10px] text-slate-400">with signal</div>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-lg py-2">
+            <div className="font-mono text-lg text-teal tabular">{visionAudit.totals?.chairs ?? 0}</div>
+            <div className="text-[10px] text-slate-400">chairs</div>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-lg py-2">
+            <div className="font-mono text-lg text-teal tabular">{visionAudit.totals?.tables ?? 0}</div>
+            <div className="text-[10px] text-slate-400">tables</div>
+          </div>
+        </div>
+
+        {AUDIT_TOP.length > 0 && (
+          <div className="flex flex-wrap gap-1 mt-2">
+            {AUDIT_TOP.map((d) => (
+              <span key={d.name} className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">
+                {d.name}: {d.detectedChairs} chairs
+              </span>
+            ))}
+          </div>
+        )}
+
+        <p className="text-[10px] text-slate-400 mt-2">
+          Real {visionAudit.model} inference over {visionAudit.photoCount} warehouse photos
+          {visionAudit.tta ? ' with test-time augmentation' : ''}. Vision samples each stack, so it
+          signals that stock is present — it is not an inventory count. Edge-on round tables are not
+          recognised by COCO, so table totals stay manifest-verified.
+        </p>
+      </div>
+
       {/* Confidence threshold slider */}
       <div className="border border-slate-200 bg-card p-3">
         <div className="flex items-center justify-between mb-1">
@@ -585,7 +642,7 @@ export default function CameraCheck() {
           onClick={simulateDetection}
           className="col-span-2 py-3 rounded-xl bg-slate-100 text-slate-600 text-sm font-semibold hover:bg-slate-200"
         >
-          Simulate detection (fallback)
+          Simulate detection (demo data — not a real measurement)
         </button>
       </div>
 

@@ -244,7 +244,9 @@ A weekend with two overlapping events:
 - React 18 + Vite
 - Tailwind CSS (navy text, teal accent, green safe, red alert, amber uncertain)
 - React Router v6
-- TensorFlow.js COCO-SSD (CDN, camera detection)
+- TensorFlow.js COCO-SSD (CDN, live camera detection)
+- Ultralytics YOLO11 (`ml/`, offline detection over the warehouse photo set)
+- Supabase (Postgres + GoTrue auth + PostgREST)
 - Cloudflare Pages Functions (optional LLM advisor)
 
 ## Run
@@ -306,13 +308,68 @@ Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in
 Settings → Environment variables (both Production and Preview), otherwise the
 deployed build boots in demo mode. `LLM_API_KEY` is optional.
 
+## Vision Detection (YOLO)
+
+There are two real detectors. Neither one is a simulation.
+
+| Where | Model | What it does |
+|---|---|---|
+| Browser (`src/pages/CameraCheck.jsx`) | TensorFlow.js COCO-SSD (`lite_mobilenet_v2`, CDN) | live camera frames + uploaded photo, draws boxes, compares against the selected batch |
+| Offline (`ml/detect.py`, `ml/server.py`) | Ultralytics **YOLO11m** (`ml/yolo11m.pt`, COCO pretrained) | batch inference over `20photo/pictures/`, writes `src/data/detections.json` and serves `/detect` over FastAPI |
+
+### Measured on the 38 warehouse photos
+
+| Config | Result |
+|---|---|
+| `yolo11s` @ conf 0.45 (the original setting) | **0 chairs, 0 tables** — every real detection was discarded |
+| `yolo11s` @ conf 0.10 | 8 chairs in `keping_01.png` |
+| `yolo11m` @ conf 0.10 | 20 chairs in `keping_01.png` |
+| `yolo11m` @ conf 0.10 + TTA | **202 chairs, 6 tables across 19 of 38 photos** |
+
+`conf=0.45` was the bug: the photos are the hard case for a COCO model, and the
+threshold sat above every true detection.
+
+### Regenerate the audit
+
+```bash
+ml\.venv\Scripts\python ml\detect.py          # or: npm run detect
+ml\.venv\Scripts\python ml\detect.py --conf 0.15 --no-tta
+```
+
+Weights resolve in order: `$YOLO_WEIGHTS` → `ml/yolo11m.pt` → `ml/yolo11s.pt`.
+The output is written to `ml/detections.json` and `src/data/detections.json`
+(the Camera Check screen renders it as the "Offline vision audit" panel).
+
+### Live detection service
+
+```bash
+ml\.venv\Scripts\python -m uvicorn ml.server:app --port 8765   # npm run yolo:serve
+```
+
+`GET /health` returns the model and the active threshold, `POST /detect`
+(accepts base64 images) returns the boxes plus `diagnostics.ignoredClasses` so a
+low count can be explained instead of showing a bare zero.
+
+### Honest limits
+
+- Only COCO classes **56 (chair)** and **60 (dining table)** are counted.
+- Stacked chairs are sampled, not counted — vision says "stock is here", the
+  manifest says how many.
+- Edge-on round tables are never recognised as "dining table" by a COCO model
+  (they read as "surfboard"/"train"), so **table totals stay manifest-verified**.
+- Low-confidence hits are reported, never auto-confirmed.
+
 ## Deploy to Cloudflare Pages
 
 ```bash
 npm run build
 ```
 
-Output is in the `dist/` folder. Deploy via Cloudflare Pages dashboard:
+Output is in the `dist/` folder: `dist/index.html` (Vite entry), `dist/assets/`,
+`dist/code.html` (the legacy prototype, served at `/code.html`), `dist/data/*.json`
+and `dist/_redirects`.
+
+Deploy via the Cloudflare Pages dashboard:
 
 1. Go to pages.cloudflare.com → Create a project → Connect to Git
 2. Select the `eventloop` repo
@@ -320,7 +377,27 @@ Output is in the `dist/` folder. Deploy via Cloudflare Pages dashboard:
 4. Build output directory: `dist`
 5. Click Save and Deploy
 
+Or from the CLI:
+
+```bash
+npx wrangler login
+npx wrangler pages project create eventloop-app
+npm run deploy          # wrangler pages deploy dist --project-name=eventloop-app
+```
+
+> Use **your own** project name. `eventloop` is already taken on Cloudflare by an
+> unrelated site — `eventloop.pages.dev` serves a different product entirely, so
+> pushes to this repo will never change it.
+
 The `public/_redirects` file ensures all routes serve `index.html` (SPA routing).
+Static files (`/code.html`, `/data/*.json`, `/assets/*`) are served before the
+redirect rule applies.
+
+### Required Pages environment variables
+
+`VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` must be set in
+Settings → Environment variables (Production **and** Preview) — Vite inlines them
+at build time, and without them the deployed build silently boots in demo mode.
 
 ### Optional: Enable the AI Advisor
 

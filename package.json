@@ -7,9 +7,11 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/clean-dist.js",
-    "build": "vite build",
+    "build": "vite build && node copy-html.js",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name=eventloop"
+    "detect": "python ml/detect.py",
+    "yolo:serve": "python -m uvicorn ml.server:app --port 8765",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=eventloop-app"
   },
   "dependencies": {
     "@supabase/server": "^1.10.0",
