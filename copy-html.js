@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'fs';
+import { copyFileSync, mkdirSync, existsSync, rmSync, readdirSync, statSync } from 'fs';
 import { join } from 'path';
 
 const src = join(process.cwd(), 'index.html');
@@ -10,18 +10,17 @@ if (!existsSync(distDir)) {
   mkdirSync(distDir, { recursive: true });
 }
 
-// Clean old dist contents (simple unlink, no trash binary)
-if (existsSync(distDir)) {
-  for (const file of readdirSync(distDir)) {
-    try { rmSync(join(distDir, file), { recursive: true, force: true }); } catch (e) {}
-  }
+// Clean old dist contents
+for (const file of readdirSync(distDir)) {
+  try { rmSync(join(distDir, file), { recursive: true, force: true }); } catch (e) {}
 }
 
-// Copy index.html untouched
+// Copy index.html untouched to dist/
 if (existsSync(src)) {
   copyFileSync(src, dest);
-  console.log('✓ Copied index.html to dist/ (untouched)');
+  const size = statSync(dest).size;
+  console.log('Copied index.html to dist/index.html (' + size + ' bytes)');
 } else {
-  console.error('✗ index.html not found');
+  console.error('ERROR: index.html not found');
   process.exit(1);
 }
