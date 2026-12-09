@@ -6,9 +6,10 @@
  */
 import { useState } from 'react';
 import { useApp } from '../state/AppContext.jsx';
+import QRCodeView from '../components/QRCodeView.jsx';
 
 export default function CrewScan() {
-  const { scenario, addCameraEvent } = useApp();
+  const { scenario, addCameraEvent, markBatchInTransit, confirmUnidentified } = useApp();
   const [selectedBatch, setSelectedBatch] = useState(null);
   const [confirmed, setConfirmed] = useState(false);
   const [unidentified, setUnidentified] = useState(false);
@@ -117,6 +118,15 @@ export default function CrewScan() {
       {selectedBatch && !unidentified && (
         <div className="bg-white rounded-xl border border-slate-200 p-4 animate-slide-up">
           <h2 className="font-semibold text-navy mb-3">Package Details</h2>
+
+          {/* Scannable QR label — print this and stick it on the batch for the demo */}
+          <div className="flex flex-col items-center mb-4 py-3 bg-slate-50 border border-slate-200">
+            <QRCodeView value={selectedBatch.qrPayload || `EL1:${selectedBatch.id}`} size={150} label={selectedBatch.id} />
+            <p className="text-[10px] text-slate-400 mt-1 text-center max-w-[200px]">
+              Scan with any phone camera to confirm this batch.
+            </p>
+          </div>
+
           <div className="space-y-2 text-sm">
             <div className="flex justify-between"><span className="text-slate-400">Package</span><span className="text-navy font-medium">{selectedBatch.name}</span></div>
             <div className="flex justify-between"><span className="text-slate-400">Batch ID</span><span className="font-mono text-navy">{selectedBatch.id}</span></div>
@@ -146,15 +156,33 @@ export default function CrewScan() {
           >
             {confirmed ? '✓ Confirmed' : 'Confirm package'}
           </button>
+
+          {confirmed && (
+            <button
+              onClick={() => markBatchInTransit(selectedBatch.id)}
+              className="w-full mt-2 py-3 bg-navy text-white font-semibold text-sm rounded-xl hover:bg-navy/90 animate-fade-in"
+            >
+              Dispatch — warehouse → in transit
+            </button>
+          )}
         </div>
       )}
 
       {/* Unidentified state */}
       {unidentified && (
         <div className="bg-slate-100 rounded-xl border border-slate-300 p-5 text-center animate-slide-up">
-          <p className="text-slate-500 font-medium text-sm">Unidentified package.</p>
-          <p className="text-slate-400 text-sm mt-1">Awaiting crew confirmation.</p>
-          <p className="text-xs text-slate-400 mt-2">Reported to manager. Do not mark as lost.</p>
+          <p className="text-slate-700 font-display font-semibold text-base">Unidentified chair stack. Awaiting crew confirmation.</p>
+          <p className="text-slate-500 text-sm mt-2">Reported to manager. Do not mark as lost.</p>
+          <button
+            onClick={() => {
+              confirmUnidentified('UNKNOWN');
+              setUnidentified(false);
+              showToast('Crew confirmed — count locked manually.');
+            }}
+            className="mt-4 px-5 py-2 bg-navy text-white text-sm font-semibold rounded-xl hover:bg-navy/90"
+          >
+            Crew confirms count
+          </button>
         </div>
       )}
 

@@ -1,0 +1,523 @@
+{
+  "model": "yolo11s (COCO pretrained)",
+  "threshold": 0.45,
+  "photoCount": 38,
+  "detections": [
+    {
+      "file": "20photo\\pictures\\1.jpg",
+      "name": "1",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\10.jpg",
+      "name": "10",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\11.jpg",
+      "name": "11",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\12.jpg",
+      "name": "12",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\13.jpg",
+      "name": "13",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\14.jpg",
+      "name": "14",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\15.jpg",
+      "name": "15",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\16.jpg",
+      "name": "16",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\17.jpg",
+      "name": "17",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\18.jpg",
+      "name": "18",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\19.jpg",
+      "name": "19",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\2.jpg",
+      "name": "2",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\20.jpg",
+      "name": "20",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\3.jpg",
+      "name": "3",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\4.jpg",
+      "name": "4",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\5.jpg",
+      "name": "5",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\6.jpg",
+      "name": "6",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\7.jpg",
+      "name": "7",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\8.jpg",
+      "name": "8",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\9.jpg",
+      "name": "9",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_01.png",
+      "name": "keping_01",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_02.png",
+      "name": "keping_02",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_03.png",
+      "name": "keping_03",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_04.png",
+      "name": "keping_04",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_05.png",
+      "name": "keping_05",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_06.png",
+      "name": "keping_06",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 5,
+      "detectedTables": 0,
+      "topConfidence": 0.6955,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.6955,
+          "bbox": [
+            173.1,
+            134.6,
+            235.5,
+            358.0
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.634,
+          "bbox": [
+            229.9,
+            130.4,
+            330.8,
+            385.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.6091,
+          "bbox": [
+            381.3,
+            137.0,
+            462.5,
+            360.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.5316,
+          "bbox": [
+            315.2,
+            135.1,
+            400.2,
+            368.7
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.5314,
+          "bbox": [
+            438.5,
+            141.8,
+            506.3,
+            346.5
+          ]
+        }
+      ]
+    },
+    {
+      "file": "20photo\\pictures\\keping_07.png",
+      "name": "keping_07",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_08.png",
+      "name": "keping_08",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 1,
+      "detectedTables": 0,
+      "topConfidence": 0.7387,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.7387,
+          "bbox": [
+            354.1,
+            97.9,
+            465.7,
+            401.7
+          ]
+        }
+      ]
+    },
+    {
+      "file": "20photo\\pictures\\keping_10.png",
+      "name": "keping_10",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_11.png",
+      "name": "keping_11",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_13.png",
+      "name": "keping_13",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_14.png",
+      "name": "keping_14",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 1,
+      "detectedTables": 0,
+      "topConfidence": 0.452,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.452,
+          "bbox": [
+            268.9,
+            129.2,
+            377.9,
+            390.0
+          ]
+        }
+      ]
+    },
+    {
+      "file": "20photo\\pictures\\keping_15.png",
+      "name": "keping_15",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 4,
+      "detectedTables": 0,
+      "topConfidence": 0.8627,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.8627,
+          "bbox": [
+            335.4,
+            187.1,
+            433.7,
+            367.5
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.5467,
+          "bbox": [
+            274.4,
+            178.2,
+            360.0,
+            345.2
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4942,
+          "bbox": [
+            473.9,
+            190.5,
+            515.5,
+            300.6
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4618,
+          "bbox": [
+            181.7,
+            174.6,
+            256.3,
+            310.4
+          ]
+        }
+      ]
+    },
+    {
+      "file": "20photo\\pictures\\keping_16.png",
+      "name": "keping_16",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_17.png",
+      "name": "keping_17",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_18.png",
+      "name": "keping_18",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 2,
+      "detectedTables": 0,
+      "topConfidence": 0.5052,
+      "boxes": [
+        {
+          "label": "chair",
+          "confidence": 0.5052,
+          "bbox": [
+            158.8,
+            151.6,
+            218.1,
+            409.9
+          ]
+        },
+        {
+          "label": "chair",
+          "confidence": 0.4793,
+          "bbox": [
+            210.6,
+            150.2,
+            317.9,
+            430.4
+          ]
+        }
+      ]
+    },
+    {
+      "file": "20photo\\pictures\\keping_19.png",
+      "name": "keping_19",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    },
+    {
+      "file": "20photo\\pictures\\keping_20.png",
+      "name": "keping_20",
+      "model": "yolo11s",
+      "threshold": 0.45,
+      "detectedChairs": 0,
+      "detectedTables": 0,
+      "topConfidence": 0,
+      "boxes": []
+    }
+  ],
+  "note": "Real YOLO inference on the user's warehouse photos. Tent kits are manifest-verified, not vision-confirmed."
+}

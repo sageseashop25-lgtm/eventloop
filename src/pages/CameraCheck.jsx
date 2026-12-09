@@ -21,7 +21,7 @@ const TYPE_TO_COCO = {
 const INVENTORY_CLASSES = Object.values(TYPE_TO_COCO);
 
 export default function CameraCheck() {
-  const { scenario, addCameraEvent } = useApp();
+  const { scenario, addCameraEvent, markBatchInTransit, confirmUnidentified, confidenceThreshold, setConfidenceThreshold } = useApp();
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const modelRef = useRef(null);
@@ -244,7 +244,7 @@ export default function CameraCheck() {
     }
     const cocoClass = TYPE_TO_COCO[detectable.type];
     const trackedDetections = predictions.filter(
-      (p) => p.class === cocoClass && p.score > 0.5
+      (p) => p.class === cocoClass && p.score >= confidenceThreshold
     );
     const detectedCount = trackedDetections.length;
     const expectedCount = detectable.qty;
@@ -252,7 +252,7 @@ export default function CameraCheck() {
     if (detectedCount === 0) {
       // Check if any non-tracked objects were detected.
       const otherObjects = predictions.filter(
-        (p) => !INVENTORY_CLASSES.includes(p.class) && p.score > 0.5
+        (p) => !INVENTORY_CLASSES.includes(p.class) && p.score >= confidenceThreshold
       );
       if (otherObjects.length > 0) {
         setResultStatus('not-in-system');
@@ -261,7 +261,7 @@ export default function CameraCheck() {
       }
       // Low confidence detections only.
       const lowConf = predictions.filter(
-        (p) => p.class === cocoClass && p.score <= 0.5
+        (p) => p.class === cocoClass && p.score < confidenceThreshold
       );
       if (lowConf.length > 0) {
         setResultStatus('unidentified');
@@ -396,7 +396,7 @@ export default function CameraCheck() {
       : null;
     const cocoClass = detectable ? TYPE_TO_COCO[detectable.type] : 'chair';
     const trackedDetections = detections.filter(
-      (p) => p.class === cocoClass && p.score > 0.5
+      (p) => p.class === cocoClass && p.score >= confidenceThreshold
     );
     const detectedCount = trackedDetections.length;
     const expectedCount = detectable?.qty || 0;
@@ -490,6 +490,30 @@ export default function CameraCheck() {
         </span>
       </div>
 
+      {/* Confidence threshold slider */}
+      <div className="border border-slate-200 bg-card p-3">
+        <div className="flex items-center justify-between mb-1">
+          <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">
+            Confidence threshold
+          </label>
+          <span className="font-mono text-sm text-navy tabular">
+            {Math.round(confidenceThreshold * 100)}%
+          </span>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.05}
+          value={confidenceThreshold}
+          onChange={(e) => setConfidenceThreshold(parseFloat(e.target.value))}
+          className="w-full accent-teal"
+        />
+        <p className="text-[10px] text-slate-400 mt-1">
+          Detections below this score fall through to QR confirmation — never auto-confirm.
+        </p>
+      </div>
+
       {/* Batch selector */}
       <div>
         <label className="text-xs font-medium text-slate-400 uppercase mb-1.5 block">Compare to batch</label>
@@ -580,19 +604,43 @@ export default function CameraCheck() {
 
       {/* Confirm / Not our inventory buttons — shown after detection */}
       {pendingConfirm && detections.length > 0 && (
-        <div className="grid grid-cols-2 gap-2 animate-slide-up">
-          <button
-            onClick={confirmOurs}
-            className="py-3 rounded-xl bg-safe text-white text-sm font-semibold hover:bg-safe/90"
-          >
-            ✓ Confirm ours
-          </button>
-          <button
-            onClick={markNotOurs}
-            className="py-3 rounded-xl bg-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-300"
-          >
-            ✕ Not our inventory
-          </button>
+        <div className="space-y-2 animate-slide-up">
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={confirmOurs}
+              className="py-3 bg-safe text-white text-sm font-semibold hover:bg-safe/90"
+            >
+              Confirm ours
+            </button>
+            <button
+              onClick={markNotOurs}
+              className="py-3 bg-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-300"
+            >
+              Not our inventory
+            </button>
+          </div>
+          {selectedBatch && resultStatus === 'verified' && (
+            <button
+              onClick={() => {
+                markBatchInTransit(selectedBatch.id);
+                setPendingConfirm(false);
+              }}
+              className="w-full py-3 bg-teal text-white text-sm font-semibold hover:bg-teal-dark animate-fade-in"
+            >
+              Confirm & dispatch — warehouse → in transit
+            </button>
+          )}
+          {selectedBatch && resultStatus === 'unidentified' && (
+            <button
+              onClick={() => {
+                confirmUnidentified(selectedBatch.id);
+                setPendingConfirm(false);
+              }}
+              className="w-full py-3 bg-navy text-white text-sm font-semibold hover:bg-navy/90 animate-fade-in"
+            >
+              Crew confirms — lock count manually
+            </button>
+          )}
         </div>
       )}
 
@@ -612,7 +660,7 @@ export default function CameraCheck() {
                   )}
                 </span>
                 <span className={`font-medium ${
-                  d.score > 0.5 ? 'text-navy' : 'text-slate-400'
+                  d.score >= confidenceThreshold ? 'text-navy' : 'text-slate-400'
                 }`}>
                   {(d.score * 100).toFixed(0)}%
                 </span>

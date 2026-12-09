@@ -1,0 +1,195 @@
+{
+  "photos": [
+    {
+      "file": "20photo\\pictures\\1.jpg",
+      "name": "1",
+      "size_bytes": 41933
+    },
+    {
+      "file": "20photo\\pictures\\10.jpg",
+      "name": "10",
+      "size_bytes": 41255
+    },
+    {
+      "file": "20photo\\pictures\\11.jpg",
+      "name": "11",
+      "size_bytes": 40316
+    },
+    {
+      "file": "20photo\\pictures\\12.jpg",
+      "name": "12",
+      "size_bytes": 47798
+    },
+    {
+      "file": "20photo\\pictures\\13.jpg",
+      "name": "13",
+      "size_bytes": 39382
+    },
+    {
+      "file": "20photo\\pictures\\14.jpg",
+      "name": "14",
+      "size_bytes": 40177
+    },
+    {
+      "file": "20photo\\pictures\\15.jpg",
+      "name": "15",
+      "size_bytes": 47471
+    },
+    {
+      "file": "20photo\\pictures\\16.jpg",
+      "name": "16",
+      "size_bytes": 43489
+    },
+    {
+      "file": "20photo\\pictures\\17.jpg",
+      "name": "17",
+      "size_bytes": 49024
+    },
+    {
+      "file": "20photo\\pictures\\18.jpg",
+      "name": "18",
+      "size_bytes": 41761
+    },
+    {
+      "file": "20photo\\pictures\\19.jpg",
+      "name": "19",
+      "size_bytes": 43186
+    },
+    {
+      "file": "20photo\\pictures\\2.jpg",
+      "name": "2",
+      "size_bytes": 43947
+    },
+    {
+      "file": "20photo\\pictures\\20.jpg",
+      "name": "20",
+      "size_bytes": 40519
+    },
+    {
+      "file": "20photo\\pictures\\3.jpg",
+      "name": "3",
+      "size_bytes": 44159
+    },
+    {
+      "file": "20photo\\pictures\\4.jpg",
+      "name": "4",
+      "size_bytes": 48378
+    },
+    {
+      "file": "20photo\\pictures\\5.jpg",
+      "name": "5",
+      "size_bytes": 38674
+    },
+    {
+      "file": "20photo\\pictures\\6.jpg",
+      "name": "6",
+      "size_bytes": 40378
+    },
+    {
+      "file": "20photo\\pictures\\7.jpg",
+      "name": "7",
+      "size_bytes": 46338
+    },
+    {
+      "file": "20photo\\pictures\\8.jpg",
+      "name": "8",
+      "size_bytes": 40105
+    },
+    {
+      "file": "20photo\\pictures\\9.jpg",
+      "name": "9",
+      "size_bytes": 42992
+    },
+    {
+      "file": "20photo\\pictures\\keping_01.png",
+      "name": "keping_01",
+      "size_bytes": 472570
+    },
+    {
+      "file": "20photo\\pictures\\keping_02.png",
+      "name": "keping_02",
+      "size_bytes": 444749
+    },
+    {
+      "file": "20photo\\pictures\\keping_03.png",
+      "name": "keping_03",
+      "size_bytes": 488925
+    },
+    {
+      "file": "20photo\\pictures\\keping_04.png",
+      "name": "keping_04",
+      "size_bytes": 681415
+    },
+    {
+      "file": "20photo\\pictures\\keping_05.png",
+      "name": "keping_05",
+      "size_bytes": 456388
+    },
+    {
+      "file": "20photo\\pictures\\keping_06.png",
+      "name": "keping_06",
+      "size_bytes": 481043
+    },
+    {
+      "file": "20photo\\pictures\\keping_07.png",
+      "name": "keping_07",
+      "size_bytes": 747189
+    },
+    {
+      "file": "20photo\\pictures\\keping_08.png",
+      "name": "keping_08",
+      "size_bytes": 446973
+    },
+    {
+      "file": "20photo\\pictures\\keping_10.png",
+      "name": "keping_10",
+      "size_bytes": 444810
+    },
+    {
+      "file": "20photo\\pictures\\keping_11.png",
+      "name": "keping_11",
+      "size_bytes": 469923
+    },
+    {
+      "file": "20photo\\pictures\\keping_13.png",
+      "name": "keping_13",
+      "size_bytes": 472635
+    },
+    {
+      "file": "20photo\\pictures\\keping_14.png",
+      "name": "keping_14",
+      "size_bytes": 445168
+    },
+    {
+      "file": "20photo\\pictures\\keping_15.png",
+      "name": "keping_15",
+      "size_bytes": 436373
+    },
+    {
+      "file": "20photo\\pictures\\keping_16.png",
+      "name": "keping_16",
+      "size_bytes": 680831
+    },
+    {
+      "file": "20photo\\pictures\\keping_17.png",
+      "name": "keping_17",
+      "size_bytes": 483147
+    },
+    {
+      "file": "20photo\\pictures\\keping_18.png",
+      "name": "keping_18",
+      "size_bytes": 391510
+    },
+    {
+      "file": "20photo\\pictures\\keping_19.png",
+      "name": "keping_19",
+      "size_bytes": 529845
+    },
+    {
+      "file": "20photo\\pictures\\keping_20.png",
+      "name": "keping_20",
+      "size_bytes": 480523
+    }
+  ],
+  "count": 38
+}
