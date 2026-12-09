@@ -2,18 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Base styles */
+/* ---------------------------------------------------------------------------
+   EventLoop — Industrial HUD base styles
+   Warm bone substrate, Space Grotesk display / Ubuntu body / Space Mono telemetry.
+--------------------------------------------------------------------------- */
+
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background-color: #f1f5f9;
-  color: #1a2744;
+  font-family: 'Ubuntu', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #f9faf6;
+  color: #1a1c1a;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Display type for headings — Space Grotesk gives the panel its instrument feel. */
+h1, h2, h3, h4, h5 {
+  font-family: 'Space Grotesk', 'Ubuntu', sans-serif;
+  letter-spacing: -0.2px;
+}
+
+/* Telemetry micro-labels: uppercase + tracked-out spacing. */
+.uppercase {
+  letter-spacing: 0.08em;
+}
+
+/* Numeric readouts stay column-aligned as values change live. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flat chassis — no elevation shadows anywhere in the HUD language. */
+* {
+  box-shadow: none !important;
 }
 
 /* Smooth scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: #d3d4ce; border-radius: 3px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
 /* Prevent text selection on buttons */
 button { user-select: none; }
+
+/* Focus ring — visible, squared, on-brand. */
+:focus-visible {
+  outline: 2px solid #ac0054;
+  outline-offset: 2px;
+}
+
+/* Reduced motion — honour the OS preference. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

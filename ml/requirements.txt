@@ -1,0 +1,10 @@
+# EventLoop ML pipeline — camera detection service
+# Install with:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu
+#   pip install --index-url https://pypi.org/simple -r requirements.txt
+ultralytics==8.4.231
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pillow==11.1.0
+numpy==2.2.1
+opencv-python-headless==4.10.0.84

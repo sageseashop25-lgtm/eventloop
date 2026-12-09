@@ -33,7 +33,7 @@ export default function App() {
       <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
           {/* Logo */}
-          <span className="text-lg font-bold text-navy">
+          <span className="text-lg font-bold font-display text-navy tracking-tight">
             Event<span className="text-teal">Loop</span>
           </span>
 
