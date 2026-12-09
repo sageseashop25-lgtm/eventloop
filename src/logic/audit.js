@@ -2,9 +2,33 @@
  * audit.js — scans scenario data and returns findings.
  * Each finding: { id, severity, type, message, data }
  * severity: 'high' | 'medium' | 'low'
+ *
+ * Works with package-based inventory: locations have "packages" with "contents" arrays.
  */
 
 const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+
+/** Count usable items of a type at a location (across all packages). */
+function countItemsAt(location, type) {
+  if (!location?.packages) return 0;
+  return location.packages
+    .filter((p) => p.status === 'usable')
+    .reduce((sum, pkg) => {
+      const match = (pkg.contents || []).find((c) => c.type === type);
+      return sum + (match?.qty || 0);
+    }, 0);
+}
+
+/** Get item type from a batch (first content item, or match by type). */
+function batchItemType(batch) {
+  return batch.contents?.[0]?.type || 'unknown';
+}
+
+/** Get quantity of a specific type from a batch. */
+function batchQty(batch, type) {
+  const match = (batch.contents || []).find((c) => c.type === type);
+  return match?.qty || 0;
+}
 
 /**
  * @param {object} scenario — one scenario from scenarios.json
@@ -12,19 +36,13 @@ const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
  */
 export function auditScenario(scenario) {
   const findings = [];
-
-  // Use the shortage logic to check for event shortages and unsafe transfers.
-  // We run a lightweight version here.
-
-  // 1. Event shortage + unsafe transfer check
   const { locations, events, batches, vans, drivers } = scenario;
 
+  // 1. Event shortage + unsafe transfer check
   for (const ev of events) {
     const venueLoc = locations.find((l) => l.id === ev.venue);
     for (const needed of ev.itemsNeeded || []) {
-      const onHand = (venueLoc?.items || [])
-        .filter((i) => i.type === needed.type && i.status === 'usable')
-        .reduce((s, i) => s + i.qty, 0);
+      const onHand = countItemsAt(venueLoc, needed.type);
 
       if (needed.qty > onHand) {
         const shortage = needed.qty - onHand;
@@ -32,19 +50,16 @@ export function auditScenario(scenario) {
           id: `shortage-${ev.id}-${needed.type}`,
           severity: 'high',
           type: 'event-shortage',
-          message: `${ev.name} at ${venueLoc?.name || ev.venue} needs ${needed.qty} ${needed.type}, only ${onHand} available. Shortage: ${shortage}.`,
+          message: `${ev.name} at ${venueLoc?.name || ev.venue} needs ${needed.qty} ${needed.type.replace(/-/g, ' ')}, only ${onHand} available. Shortage: ${shortage}.`,
           data: { eventId: ev.id, type: needed.type, needed: needed.qty, onHand, shortage },
         });
 
         // Check if a donor transfer would be unsafe.
         for (const loc of locations) {
           if (loc.id === ev.venue) continue;
-          const donorQty = (loc.items || [])
-            .filter((i) => i.type === needed.type && i.status === 'usable')
-            .reduce((s, i) => s + i.qty, 0);
+          const donorQty = countItemsAt(loc, needed.type);
 
           if (donorQty > 0) {
-            // Would moving `shortage` from donor leave it short for its own events?
             const donorEvents = events.filter((e) => e.venue === loc.id);
             for (const dEv of donorEvents) {
               const dNeed = (dEv.itemsNeeded || []).find((i) => i.type === needed.type);
@@ -55,7 +70,7 @@ export function auditScenario(scenario) {
                     id: `unsafe-transfer-${loc.id}-${needed.type}`,
                     severity: 'high',
                     type: 'unsafe-transfer',
-                    message: `Transfer from ${loc.name} blocked. Would leave ${afterTransfer} ${needed.type}, but ${dEv.name} needs ${dNeed.qty}.`,
+                    message: `Transfer from ${loc.name} blocked. Would leave ${afterTransfer} ${needed.type.replace(/-/g, ' ')}, but ${dEv.name} needs ${dNeed.qty}.`,
                     data: { fromId: loc.id, type: needed.type, wouldLeave: afterTransfer, donorNeeds: dNeed.qty },
                   });
                 }
@@ -74,11 +89,12 @@ export function auditScenario(scenario) {
       const scanTime = new Date(batch.lastScanTime);
       const hoursSinceScan = (now - scanTime) / TWELVE_HOURS_MS;
       if (hoursSinceScan > 12) {
+        const typeName = batchItemType(batch).replace(/-/g, ' ');
         findings.push({
           id: `unscanned-${batch.id}`,
           severity: 'medium',
           type: 'batch-not-scanned',
-          message: `Batch ${batch.id} (${batch.itemType}) last scanned ${Math.floor(hoursSinceScan)}h ago by ${batch.lastScannedBy}. Status: awaiting crew confirmation.`,
+          message: `${batch.name || batch.id} last scanned ${Math.floor(hoursSinceScan)}h ago by ${batch.lastScannedBy}. Status: awaiting crew confirmation.`,
           data: { batchId: batch.id, hoursSinceScan: Math.floor(hoursSinceScan), lastScannedBy: batch.lastScannedBy },
         });
       }
@@ -93,7 +109,7 @@ export function auditScenario(scenario) {
           id: `camera-mismatch-${batch.id}`,
           severity: 'medium',
           type: 'camera-mismatch',
-          message: `Batch ${batch.id}: camera detected ${batch.actualCameraCount}, expected ${batch.expectedCameraCount}. Possible missing items — awaiting crew confirmation.`,
+          message: `${batch.name || batch.id}: camera detected ${batch.actualCameraCount}, expected ${batch.expectedCameraCount}. Possible missing items — awaiting crew confirmation.`,
           data: { batchId: batch.id, detected: batch.actualCameraCount, expected: batch.expectedCameraCount },
         });
       }
@@ -103,23 +119,23 @@ export function auditScenario(scenario) {
   // 4. Pickup scheduled after the event needing the items
   for (const batch of batches) {
     if (batch.note && batch.note.toLowerCase().includes('pickup scheduled')) {
-      // Check if the pickup time is after the event that needs these items.
+      const batchType = batchItemType(batch);
       const eventUsingItems = events.find((e) =>
-        (e.itemsNeeded || []).some((i) => i.type === batch.itemType)
+        (e.itemsNeeded || []).some((i) => i.type === batchType)
       );
       if (eventUsingItems && batch.note.includes('4PM')) {
         findings.push({
           id: `late-pickup-${batch.id}`,
           severity: 'medium',
           type: 'late-pickup',
-          message: `Batch ${batch.id} pickup at 4PM — event needs items by ${new Date(eventUsingItems.startTime).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}. Tight timing.`,
+          message: `${batch.name || batch.id} pickup at 4PM — event needs items by ${new Date(eventUsingItems.startTime).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}. Tight timing.`,
           data: { batchId: batch.id, eventStartTime: eventUsingItems.startTime },
         });
       }
     }
   }
 
-  // 5. Driver with overlapping tasks (check vans for duplicate driver assignments)
+  // 5. Driver with overlapping tasks
   const driverAssignments = {};
   for (const van of vans) {
     if (van.driverId) {

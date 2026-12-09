@@ -4,29 +4,46 @@
     {
       "id": "saved-wedding",
       "name": "Saved Wedding",
-      "summary": "Shortage of 20 gold chairs — safe transfer from Venue A covers it.",
+      "summary": "Shortage of 20 gold chairs — safe transfer of a partial package from Venue A covers it.",
       "locations": [
         {
           "id": "WH-01",
           "name": "Main Warehouse",
           "type": "warehouse",
-          "items": [
-            { "type": "gold-chair", "qty": 80, "status": "usable" }
+          "packages": [
+            {
+              "batchId": "PKG-WED-A",
+              "name": "Garden Wedding Set A",
+              "contents": [
+                { "type": "gold-chair", "qty": 80 },
+                { "type": "round-table", "qty": 8 },
+                { "type": "canopy-tent", "qty": 1 }
+              ],
+              "status": "usable"
+            }
           ]
         },
         {
           "id": "V-A",
           "name": "Venue A — Grand Ballroom",
           "type": "venue",
-          "items": [
-            { "type": "gold-chair", "qty": 20, "batchId": "C12", "status": "usable" }
+          "packages": [
+            {
+              "batchId": "PKG-CORP-C",
+              "name": "Corporate Dinner Set C (partial return)",
+              "contents": [
+                { "type": "gold-chair", "qty": 20 }
+              ],
+              "status": "usable",
+              "note": "Left from Friday dinner, pickup scheduled Saturday 4PM"
+            }
           ]
         },
         {
           "id": "V-B",
           "name": "Venue B — Garden Pavilion",
           "type": "venue",
-          "items": []
+          "packages": []
         }
       ],
       "events": [
@@ -51,9 +68,25 @@
       ],
       "batches": [
         {
-          "id": "C12",
-          "itemType": "gold-chair",
-          "quantity": 20,
+          "id": "PKG-WED-A",
+          "name": "Garden Wedding Set A",
+          "contents": [
+            { "type": "gold-chair", "qty": 80 },
+            { "type": "round-table", "qty": 8 },
+            { "type": "canopy-tent", "qty": 1 }
+          ],
+          "location": "WH-01",
+          "status": "usable",
+          "lastScanTime": "2026-12-08T06:00",
+          "lastScannedBy": "Crew 1",
+          "note": "Full set in warehouse"
+        },
+        {
+          "id": "PKG-CORP-C",
+          "name": "Corporate Dinner Set C (partial)",
+          "contents": [
+            { "type": "gold-chair", "qty": 20 }
+          ],
           "location": "V-A",
           "status": "usable",
           "lastScanTime": "2026-12-07T23:20",
@@ -89,28 +122,45 @@
     {
       "id": "unsafe-transfer",
       "name": "Unsafe Transfer",
-      "summary": "Shortage of 20 round tables — transfer from Venue C is blocked.",
+      "summary": "Shortage of 20 round tables — transfer from Venue C is blocked (would break their set).",
       "locations": [
         {
           "id": "WH-01",
           "name": "Main Warehouse",
           "type": "warehouse",
-          "items": [
-            { "type": "round-table", "qty": 60, "status": "usable" }
+          "packages": [
+            {
+              "batchId": "PKG-BANQ-B",
+              "name": "Banquet Set B",
+              "contents": [
+                { "type": "round-table", "qty": 60 },
+                { "type": "gold-chair", "qty": 100 }
+              ],
+              "status": "usable"
+            }
           ]
         },
         {
           "id": "V-B",
           "name": "Venue B — Garden Pavilion",
           "type": "venue",
-          "items": []
+          "packages": []
         },
         {
           "id": "V-C",
           "name": "Venue C — Convention Hall",
           "type": "venue",
-          "items": [
-            { "type": "round-table", "qty": 45, "batchId": "T05", "status": "usable" }
+          "packages": [
+            {
+              "batchId": "PKG-CORP-D",
+              "name": "Corporate Dinner Set D",
+              "contents": [
+                { "type": "round-table", "qty": 45 },
+                { "type": "gold-chair", "qty": 150 }
+              ],
+              "status": "usable",
+              "note": "Currently at Venue C"
+            }
           ]
         }
       ],
@@ -136,9 +186,25 @@
       ],
       "batches": [
         {
-          "id": "T05",
-          "itemType": "round-table",
-          "quantity": 45,
+          "id": "PKG-BANQ-B",
+          "name": "Banquet Set B",
+          "contents": [
+            { "type": "round-table", "qty": 60 },
+            { "type": "gold-chair", "qty": 100 }
+          ],
+          "location": "WH-01",
+          "status": "usable",
+          "lastScanTime": "2026-12-08T06:00",
+          "lastScannedBy": "Crew 2",
+          "note": "Full set in warehouse"
+        },
+        {
+          "id": "PKG-CORP-D",
+          "name": "Corporate Dinner Set D",
+          "contents": [
+            { "type": "round-table", "qty": 45 },
+            { "type": "gold-chair", "qty": 150 }
+          ],
           "location": "V-C",
           "status": "usable",
           "lastScanTime": "2026-12-07T22:00",
@@ -166,23 +232,49 @@
     {
       "id": "missing-items",
       "name": "Missing Items",
-      "summary": "Linen crate overdue + camera count mismatch — awaiting crew confirmation.",
+      "summary": "Linen crate overdue + camera count mismatch on a chair set — awaiting crew confirmation.",
       "locations": [
         {
           "id": "WH-01",
           "name": "Main Warehouse",
           "type": "warehouse",
-          "items": [
-            { "type": "gold-chair", "qty": 100, "status": "usable" }
+          "packages": [
+            {
+              "batchId": "PKG-WED-A",
+              "name": "Garden Wedding Set A",
+              "contents": [
+                { "type": "gold-chair", "qty": 100 },
+                { "type": "round-table", "qty": 10 },
+                { "type": "canopy-tent", "qty": 1 }
+              ],
+              "status": "usable"
+            }
           ]
         },
         {
           "id": "V-A",
           "name": "Venue A — Grand Ballroom",
           "type": "venue",
-          "items": [
-            { "type": "gold-chair", "qty": 20, "batchId": "C12", "status": "usable" },
-            { "type": "linen", "qty": 50, "batchId": "L03", "status": "awaiting-confirmation" }
+          "packages": [
+            {
+              "batchId": "PKG-WED-A-PARTIAL",
+              "name": "Garden Wedding Set A (partial at venue)",
+              "contents": [
+                { "type": "gold-chair", "qty": 20 }
+              ],
+              "status": "usable",
+              "expectedCameraCount": 20,
+              "actualCameraCount": 14
+            },
+            {
+              "batchId": "PKG-LINEN-L03",
+              "name": "Linen Crate L03",
+              "contents": [
+                { "type": "linen", "qty": 50 }
+              ],
+              "status": "awaiting-confirmation",
+              "note": "Not returned 12+ hours. Likely still at Venue A loading bay."
+            }
           ]
         }
       ],
@@ -199,9 +291,11 @@
       ],
       "batches": [
         {
-          "id": "C12",
-          "itemType": "gold-chair",
-          "quantity": 20,
+          "id": "PKG-WED-A-PARTIAL",
+          "name": "Garden Wedding Set A (partial at venue)",
+          "contents": [
+            { "type": "gold-chair", "qty": 20 }
+          ],
           "location": "V-A",
           "status": "usable",
           "lastScanTime": "2026-12-08T08:00",
@@ -210,9 +304,11 @@
           "actualCameraCount": 14
         },
         {
-          "id": "L03",
-          "itemType": "linen",
-          "quantity": 50,
+          "id": "PKG-LINEN-L03",
+          "name": "Linen Crate L03",
+          "contents": [
+            { "type": "linen", "qty": 50 }
+          ],
           "location": "V-A",
           "status": "awaiting-confirmation",
           "lastScanTime": "2026-12-07T23:20",
@@ -236,7 +332,7 @@
       "cameraEvents": [
         {
           "id": "CAM-001",
-          "batchId": "C12",
+          "batchId": "PKG-WED-A-PARTIAL",
           "detectedClass": "chair",
           "detectedCount": 14,
           "expectedCount": 20,
