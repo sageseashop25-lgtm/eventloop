@@ -256,6 +256,56 @@ npm run dev
 
 Open `http://localhost:5173`.
 
+## Backend Setup
+
+The backend is Supabase (Postgres + GoTrue auth + PostgREST) plus one optional
+Cloudflare Pages Function. **No secret belongs in this repository** — only
+public values are committed here.
+
+### Credentials: where each one belongs
+
+| Value | Where it goes | Needed for |
+|---|---|---|
+| `VITE_SUPABASE_URL` | `.env` locally, Cloudflare Pages env vars | frontend (inlined at build time) |
+| `VITE_SUPABASE_ANON_KEY` | same — publishable key, safe to expose | frontend (inlined at build time) |
+| `SUPABASE_ACCESS_TOKEN` | your shell only | `scripts/apply-sql.mjs` |
+| `SUPABASE_DB_URL` | your shell only | `scripts/apply-sql.mjs` (direct Postgres) |
+| `LLM_API_KEY` | Cloudflare Pages env vars | optional AI advisor |
+| Cloudflare API token | your shell only | `wrangler pages deploy` |
+
+`.env` is git-ignored; `.env.example` contains placeholders only.
+
+### 1. Apply the schema and the policies
+
+```bash
+export SUPABASE_ACCESS_TOKEN=<personal access token>   # supabase.com → Account → Access Tokens
+node scripts/apply-sql.mjs supabase/001_schema.sql
+node scripts/apply-sql.mjs supabase/003_auth_rls.sql
+```
+
+`003_auth_rls.sql` also carries the table GRANTs. They are required: RLS
+policies only filter rows for a role that already has table privileges, and
+without them PostgREST answers `401 permission denied for table <x>` even when
+the policy would allow the row.
+
+### 2. Seed the data
+
+```bash
+export SUPABASE_ANON_KEY=<publishable key>
+node scripts/push-seed.mjs
+```
+
+### 3. Create the first account
+
+Supabase dashboard → Authentication → Users → Add user. Then sign in at
+`/login`; the role comes from `user_metadata.role` (`manager` | `crew` | `driver`).
+
+### 4. Configure Cloudflare Pages
+
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in
+Settings → Environment variables (both Production and Preview), otherwise the
+deployed build boots in demo mode. `LLM_API_KEY` is optional.
+
 ## Deploy to Cloudflare Pages
 
 ```bash

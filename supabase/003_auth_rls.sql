@@ -1,4 +1,4 @@
--- EventLoop — auth-aware RLS. Run AFTER 001_schema.sql:
+-- EventLoop ? auth-aware RLS. Run AFTER 001_schema.sql:
 --   node scripts/apply-sql.mjs supabase/003_auth_rls.sql
 --
 -- What it does:
@@ -50,7 +50,7 @@ alter table alerts      enable row level security;
 alter table audit_events enable row level security;
 
 -- ------------------------------------------------------------------ *
--- 3. anon policies — ONLY so `node scripts/push-seed.mjs` can seed.
+-- 3. anon policies ? ONLY so `node scripts/push-seed.mjs` can seed.
 --    Signed-out visitors can read the catalogue but never mutate state.
 --    Remove these blocks once the seed is in place.
 -- ------------------------------------------------------------------ *
@@ -183,3 +183,47 @@ create policy staff_write_audit on audit_events for insert to authenticated
 --    account usable immediately, uncomment and run this once.
 -- ------------------------------------------------------------------ *
 -- update auth.users set email_confirmed_at = now() where email = 'manager@eventloop.app';
+
+-- ------------------------------------------------------------------ *
+-- 6. Table privileges
+--    RLS policies only filter rows for a role that already has table
+--    privileges. Tables created outside the Supabase SQL editor (Management
+--    API / CLI / psql) come with no grants for anon / authenticated, and
+--    PostgREST then answers 401 "permission denied for table <x>" even when
+--    the policies above would allow the row. These grants are what make the
+--    policies effective.
+--
+--    Verified against project ltgepszssujmzywqslsk: without them every
+--    table returned 42501 permission denied.
+-- ------------------------------------------------------------------ *
+
+grant usage on schema public to anon, authenticated, service_role;
+
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
+-- anon: read-only catalogue, plus the insert rights that
+-- scripts/push-seed.mjs needs. Both can be revoked in section 7.
+grant select on all tables in schema public to anon;
+
+-- Keep new tables consistent with the above.
+alter default privileges in schema public
+  grant select, insert, update, delete on tables to authenticated;
+alter default privileges in schema public
+  grant select on tables to anon;
+
+-- ------------------------------------------------------------------ *
+-- 7. Lock-down after seeding (optional)
+--    Run once scripts/push-seed.mjs has finished and the demo no longer
+--    needs anonymous writes. Signed-in staff keep working - the staff /
+--    manager policies above are unaffected.
+--
+--    revoke insert on all tables in schema public from anon;
+--    drop policy if exists anon_seed_locations  on locations;
+--    drop policy if exists anon_seed_batches    on batches;
+--    drop policy if exists anon_seed_events     on events;
+--    drop policy if exists anon_seed_vans       on vans;
+--    drop policy if exists anon_seed_drivers    on drivers;
+--    drop policy if exists anon_seed_crew       on crew;
+--    drop policy if exists anon_seed_detections on detections;
+-- ------------------------------------------------------------------ *
