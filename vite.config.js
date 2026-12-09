@@ -1,27 +1,12 @@
 import { defineConfig } from 'vite'
-import { copyFileSync, existsSync } from 'fs'
-import { join } from 'path'
 
-// EventLoop — single-file HTML prototype (no React build needed)
-// Plugin: copies index.html to dist/ untouched after Vite build
-function copyRawHtml() {
-  return {
-    name: 'copy-raw-html',
-    closeBundle() {
-      const src = join(process.cwd(), 'index.html')
-      const dest = join(process.cwd(), 'dist', 'index.html')
-      if (existsSync(src)) {
-        copyFileSync(src, dest)
-        console.log('✓ Copied index.html to dist/ (untouched, 224KB)')
-      }
-    }
-  }
-}
-
+// EventLoop — single-file HTML prototype
+// Vite is only used as dev server. Build copies index.html to dist/ via copy-html.js (postbuild script).
 export default defineConfig({
   server: { port: 5173, open: true },
-  plugins: [copyRawHtml()],
   build: {
     outDir: 'dist',
+    // Don't let Vite empty the dir — the trash binary times out in some environments
+    emptyOutDir: false,
   },
 })

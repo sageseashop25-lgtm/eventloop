@@ -6,7 +6,7 @@
   "description": "EventLoop — shared-asset availability copilot for event rental businesses",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node copy-html.js",
     "preview": "vite preview"
   },
   "dependencies": {
